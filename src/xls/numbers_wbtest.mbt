@@ -45,7 +45,10 @@ test "F23 Number 单元格取 IEEE-754 小端" {
   b.u16(1)
   b.u16(0)
   b.append(b"\x00\x00\x00\x00\x00\x00\x45\x40")
-  let recs = [mkrec(0x0809, Bytes::new(0)), mkrec(0x0203, b.to_bytes())]
+  let recs = [
+    mkrec(0x0809, Bytes::make(0, b'\x00')),
+    mkrec(0x0203, b.to_bytes()),
+  ]
   let sheet = run_sheet(recs, globals_for([0], [], 0))
   assert_eq(cell_str(sheet.cell(0, 1)), "number:42")
   assert_eq(sheet.rows(), 1)
@@ -62,7 +65,10 @@ test "F25 MulRk 批量数值按 colFirst 递增落格" {
   b.u16(0)
   b.u32(103U)
   b.u16(2)
-  let recs = [mkrec(0x0809, Bytes::new(0)), mkrec(0x00BD, b.to_bytes())]
+  let recs = [
+    mkrec(0x0809, Bytes::make(0, b'\x00')),
+    mkrec(0x00BD, b.to_bytes()),
+  ]
   let sheet = run_sheet(recs, globals_for([0], [], 0))
   assert_eq(cell_str(sheet.cell(2, 1)), "number:42")
   assert_eq(cell_str(sheet.cell(2, 2)), "number:0.25")
@@ -84,7 +90,7 @@ test "F26 BoolErr：fError 决定布尔还是错误码" {
   e.u8(0x2A)
   e.u8(1)
   let recs = [
-    mkrec(0x0809, Bytes::new(0)),
+    mkrec(0x0809, Bytes::make(0, b'\x00')),
     mkrec(0x0205, t.to_bytes()),
     mkrec(0x0205, e.to_bytes()),
   ]
@@ -107,7 +113,7 @@ test "F27 BLANK / MULBLANK 不产出值，但校验边界" {
   mb.u16(0)
   mb.u16(5)
   let recs = [
-    mkrec(0x0809, Bytes::new(0)),
+    mkrec(0x0809, Bytes::make(0, b'\x00')),
     mkrec(0x0201, bl.to_bytes()),
     mkrec(0x00BE, mb.to_bytes()),
   ]
@@ -122,7 +128,10 @@ test "F27 BLANK / MULBLANK 不产出值，但校验边界" {
   bad.u16(0)
   bad.u16(0)
   bad.u16(300)
-  let recs2 = [mkrec(0x0809, Bytes::new(0)), mkrec(0x00BE, bad.to_bytes())]
+  let recs2 = [
+    mkrec(0x0809, Bytes::make(0, b'\x00')),
+    mkrec(0x00BE, bad.to_bytes()),
+  ]
   assert_true(
     has_msg(
       err_of(() => run_sheet(recs2, globals_for([0], [], 0)) |> ignore),
@@ -161,7 +170,7 @@ test "F28 FORMULA 四种特殊缓存值 + 字符串后续 STRING" {
   st.u8(0x6F)
   st.u8(0x6B)
   let recs = [
-    mkrec(0x0809, Bytes::new(0)),
+    mkrec(0x0809, Bytes::make(0, b'\x00')),
     mkrec(0x0006, num.to_bytes()),
     mkrec(0x0006, formula_special(1, 1, 1)),
     mkrec(0x0006, formula_special(2, 2, 0x07)),
@@ -184,7 +193,10 @@ test "F21 LabelSst 取串与 isst 越界" {
   b.u16(7)
   b.u16(0)
   b.u32(0U)
-  let recs = [mkrec(0x0809, Bytes::new(0)), mkrec(0x00FD, b.to_bytes())]
+  let recs = [
+    mkrec(0x0809, Bytes::make(0, b'\x00')),
+    mkrec(0x00FD, b.to_bytes()),
+  ]
   let sheet = run_sheet(recs, globals_for([0], ["共享串"], 0))
   assert_eq(cell_str(sheet.cell(0, 7)), "text:共享串")
   let bad = TBuf::new()
@@ -192,7 +204,10 @@ test "F21 LabelSst 取串与 isst 越界" {
   bad.u16(0)
   bad.u16(0)
   bad.u32(9U)
-  let recs2 = [mkrec(0x0809, Bytes::new(0)), mkrec(0x00FD, bad.to_bytes())]
+  let recs2 = [
+    mkrec(0x0809, Bytes::make(0, b'\x00')),
+    mkrec(0x00FD, bad.to_bytes()),
+  ]
   assert_true(
     has_msg(
       err_of(() => run_sheet(recs2, globals_for([0], ["x"], 0)) |> ignore),
@@ -209,7 +224,10 @@ test "F34 行列边界：65535 行合法、256 列判损坏" {
   row_max.u16(0)
   row_max.u16(0)
   row_max.append(b"\x00\x00\x00\x00\x00\x00\x45\x40")
-  let recs = [mkrec(0x0809, Bytes::new(0)), mkrec(0x0203, row_max.to_bytes())]
+  let recs = [
+    mkrec(0x0809, Bytes::make(0, b'\x00')),
+    mkrec(0x0203, row_max.to_bytes()),
+  ]
   let sheet = run_sheet(recs, globals_for([0], [], 0))
   assert_eq(cell_str(sheet.cell(65535, 0)), "number:42")
   assert_eq(sheet.rows(), 65536)
@@ -219,7 +237,10 @@ test "F34 行列边界：65535 行合法、256 列判损坏" {
   col_bad.u16(256)
   col_bad.u16(0)
   col_bad.append(b"\x00\x00\x00\x00\x00\x00\x45\x40")
-  let recs2 = [mkrec(0x0809, Bytes::new(0)), mkrec(0x0203, col_bad.to_bytes())]
+  let recs2 = [
+    mkrec(0x0809, Bytes::make(0, b'\x00')),
+    mkrec(0x0203, col_bad.to_bytes()),
+  ]
   assert_true(
     has_msg(
       err_of(() => run_sheet(recs2, globals_for([0], [], 0)) |> ignore),
@@ -240,7 +261,10 @@ test "F30 ixfe 越界报 BadXfIndex" {
   b.u16(0)
   b.u16(9)
   b.append(b"\x00\x00\x00\x00\x00\x00\x45\x40")
-  let recs = [mkrec(0x0809, Bytes::new(0)), mkrec(0x0203, b.to_bytes())]
+  let recs = [
+    mkrec(0x0809, Bytes::make(0, b'\x00')),
+    mkrec(0x0203, b.to_bytes()),
+  ]
   assert_true(
     has_msg(
       err_of(() => run_sheet(recs, globals_for([0], [], 0)) |> ignore),
@@ -255,7 +279,10 @@ test "F25 MulRk 载荷不足 6 字节时报损坏而不是静默跳过" {
   let b = TBuf::new()
   b.u16(0)
   b.u16(0)
-  let recs = [mkrec(0x0809, Bytes::new(0)), mkrec(0x00BD, b.to_bytes())]
+  let recs = [
+    mkrec(0x0809, Bytes::make(0, b'\x00')),
+    mkrec(0x00BD, b.to_bytes()),
+  ]
   assert_true(
     has_msg(
       err_of(() => run_sheet(recs, globals_for([0], [], 0)) |> ignore),
@@ -263,7 +290,10 @@ test "F25 MulRk 载荷不足 6 字节时报损坏而不是静默跳过" {
     ),
   )
   // 空载荷同样按损坏处理
-  let recs2 = [mkrec(0x0809, Bytes::new(0)), mkrec(0x00BD, Bytes::new(0))]
+  let recs2 = [
+    mkrec(0x0809, Bytes::make(0, b'\x00')),
+    mkrec(0x00BD, Bytes::make(0, b'\x00')),
+  ]
   assert_true(
     has_msg(
       err_of(() => run_sheet(recs2, globals_for([0], [], 0)) |> ignore),

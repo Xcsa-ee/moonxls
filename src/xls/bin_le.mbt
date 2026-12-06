@@ -57,7 +57,7 @@ pub fn slice(bytes : Bytes, start : Int32, len : Int32) -> Bytes raise XlsError 
     raise TruncatedRecord
   }
   if len == 0 {
-    return Bytes::new(0)
+    return Bytes::make(0, b'\x00')
   }
   bytes.exact_view(start~, end=start + len).to_owned()
 }

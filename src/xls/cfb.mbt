@@ -326,7 +326,7 @@ fn Cfb::open(bytes : Bytes) -> Cfb raise XlsError {
   let mini_stream = if root_size > 0 {
     read_chain_bytes(bytes, sector_size, fat, root_start, root_size)
   } else {
-    Bytes::new(0)
+    Bytes::make(0, b'\x00')
   }
   {
     bytes,

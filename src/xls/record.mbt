@@ -26,7 +26,7 @@ priv struct Record {
 ///|
 fn Record::payload(self : Record) -> Bytes {
   if self.segments.length() == 0 {
-    return Bytes::new(0)
+    return Bytes::make(0, b'\x00')
   }
   self.segments[0]
 }

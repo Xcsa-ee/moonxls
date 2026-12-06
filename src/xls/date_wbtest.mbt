@@ -109,14 +109,14 @@ test "F29/F30/F31 全局区：DATEMODE、XF、FORMAT 串接到日期判定" {
   let datemode = TBuf::new()
   datemode.u16(1)
   let recs = [
-    mkrec(0x0809, Bytes::new(0)),
+    mkrec(0x0809, Bytes::make(0, b'\x00')),
     mkrec(0x0022, datemode.to_bytes()),
     mkrec(0x00E0, xf_payload(0)),
     mkrec(0x00E0, xf_payload(14)),
     mkrec(0x00E0, xf_payload(164)),
     mkrec(0x00E0, xf_payload(165)),
     mkrec(0x041E, fmt.to_bytes()),
-    mkrec(0x000A, Bytes::new(0)),
+    mkrec(0x000A, Bytes::make(0, b'\x00')),
   ]
   let sec = { dt: 0x0005, start: 0, stop: recs.length(), }
   let g = parse_globals(recs, sec)

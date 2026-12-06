@@ -32,7 +32,7 @@ fn bstream(parts : Array[Bytes]) -> Bytes {
 test "F10 记录帧：4 字节头 + 载荷，顺序扫描" {
   let stream = bstream([
     framed(0x0809, bof_payload(0x0600, 0x0005)),
-    framed(0x000A, Bytes::new(0)),
+    framed(0x000A, Bytes::make(0, b'\x00')),
   ])
   let recs = parse_records(stream)
   assert_eq(recs.length(), 2)
@@ -73,7 +73,7 @@ test "F11 CONTINUE 合并为同一逻辑记录的多个载荷段" {
     framed(0x00FC, b"\x01\x02\x03\x04"),
     framed(0x003C, b"\x05\x06\x07"),
     framed(0x003C, b"\x08"),
-    framed(0x000A, Bytes::new(0)),
+    framed(0x000A, Bytes::make(0, b'\x00')),
   ])
   let recs = parse_records(stream)
   assert_eq(recs.length(), 2)
@@ -87,7 +87,7 @@ test "F11 CONTINUE 合并为同一逻辑记录的多个载荷段" {
 test "F12 BOF 的 vers 与 dt" {
   let stream = bstream([
     framed(0x0809, bof_payload(0x0600, 0x0010)),
-    framed(0x000A, Bytes::new(0)),
+    framed(0x000A, Bytes::make(0, b'\x00')),
   ])
   let recs = parse_records(stream)
   let (vers, dt) = bof_vers_dt(recs[0])
@@ -96,7 +96,7 @@ test "F12 BOF 的 vers 与 dt" {
   // vers 不是 0x0600（如 BIFF5 的 0x0500）必须报 UnsupportedBiffVersion
   let old = bstream([
     framed(0x0809, bof_payload(0x0500, 0x0005)),
-    framed(0x000A, Bytes::new(0)),
+    framed(0x000A, Bytes::make(0, b'\x00')),
   ])
   assert_true(
     has_msg(err_of(() => sections(parse_records(old)) |> ignore), "F12"),
@@ -108,10 +108,10 @@ test "F13 按 BOF/EOF 切分子流" {
   let stream = bstream([
     framed(0x0809, bof_payload(0x0600, 0x0005)),
     framed(0x0085, b"\x00\x00\x00\x00\x00\x00\x00\x00"),
-    framed(0x000A, Bytes::new(0)),
+    framed(0x000A, Bytes::make(0, b'\x00')),
     framed(0x0809, bof_payload(0x0600, 0x0010)),
     framed(0x0201, b"\x00\x00\x00\x00\x00\x00"),
-    framed(0x000A, Bytes::new(0)),
+    framed(0x000A, Bytes::make(0, b'\x00')),
   ])
   let secs = sections(parse_records(stream))
   assert_eq(secs.length(), 2)

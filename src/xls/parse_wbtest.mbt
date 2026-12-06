@@ -33,7 +33,7 @@ fn e2e_stream(lb_ply : Int32) -> Bytes {
     bs.u8(ch.to_int())
   }
   g.append(framed(0x0085, bs.to_bytes()))
-  g.append(framed(0x000A, Bytes::new(0)))
+  g.append(framed(0x000A, Bytes::make(0, b'\x00')))
   // ---- 工作表区 ----
   let sheet_off = g.data.length()
   g.append(framed(0x0809, bof_payload(0x0600, 0x0010)))
@@ -87,7 +87,7 @@ fn e2e_stream(lb_ply : Int32) -> Bytes {
   a3.u16(0)
   a3.u16(0)
   g.append(framed(0x0201, a3.to_bytes()))
-  g.append(framed(0x000A, Bytes::new(0)))
+  g.append(framed(0x000A, Bytes::make(0, b'\x00')))
   // 回填 lbPlyPos
   let pos = if lb_ply < 0 { sheet_off } else { lb_ply }
   g.set32(lb_pos_at, pos.reinterpret_as_uint())
@@ -127,7 +127,7 @@ fn mixed_stream() -> Bytes {
   g.append(framed(0x0085, boundsheet_payload(0U, 0x01, "Macro1")))
   let at_weird = g.data.length() + 4
   g.append(framed(0x0085, boundsheet_payload(0U, 0x00, "Weird1")))
-  g.append(framed(0x000A, Bytes::new(0)))
+  g.append(framed(0x000A, Bytes::make(0, b'\x00')))
   // 工作表子流：A1 = NUMBER 42
   let ws_off = g.data.length()
   g.append(framed(0x0809, bof_payload(0x0600, 0x0010)))
@@ -137,15 +137,15 @@ fn mixed_stream() -> Bytes {
   a1.u16(0)
   a1.append(b"\x00\x00\x00\x00\x00\x00\x45\x40")
   g.append(framed(0x0203, a1.to_bytes()))
-  g.append(framed(0x000A, Bytes::new(0)))
+  g.append(framed(0x000A, Bytes::make(0, b'\x00')))
   // 图表子流：只有 BOF(0x0020)/EOF
   let ch_off = g.data.length()
   g.append(framed(0x0809, bof_payload(0x0600, 0x0020)))
-  g.append(framed(0x000A, Bytes::new(0)))
+  g.append(framed(0x000A, Bytes::make(0, b'\x00')))
   // 宏表子流：只有 BOF(0x0040)/EOF
   let mac_off = g.data.length()
   g.append(framed(0x0809, bof_payload(0x0600, 0x0040)))
-  g.append(framed(0x000A, Bytes::new(0)))
+  g.append(framed(0x000A, Bytes::make(0, b'\x00')))
   // Weird1 指向图表子流：BoundSheet8.dt 说是工作表，BOF 才是权威
   g.set32(at_sheet, ws_off.reinterpret_as_uint())
   g.set32(at_chart, ch_off.reinterpret_as_uint())
@@ -177,7 +177,7 @@ test "F13 FILEPASS 记录让 parse 直接报加密" {
   fp.u8(0)
   fp.u8(0x41)
   g.append(framed(0x002F, fp.to_bytes()))
-  g.append(framed(0x000A, Bytes::new(0)))
+  g.append(framed(0x000A, Bytes::make(0, b'\x00')))
   let bytes = build_cfb(g.to_bytes(), true)
   assert_true(has_msg(err_of(() => parse(bytes) |> ignore), "FILEPASS"))
 }
