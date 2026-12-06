@@ -1,0 +1,38 @@
+{
+  "datemode": 0,
+  "sheets": [
+    {
+      "name": "第一页",
+      "cells": [
+        {
+          "r": 0,
+          "c": 0,
+          "type": "text",
+          "value": "一"
+        }
+      ]
+    },
+    {
+      "name": "Sheet2",
+      "cells": [
+        {
+          "r": 0,
+          "c": 0,
+          "type": "number",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "数据表",
+      "cells": [
+        {
+          "r": 1,
+          "c": 2,
+          "type": "text",
+          "value": "c3"
+        }
+      ]
+    }
+  ]
+}

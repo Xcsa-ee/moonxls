@@ -1,0 +1,93 @@
+# 三个作业盯住三层：源码能不能零告警编过、字节解析在两个后端结论是否一致、真实 .xls 能否复现 Excel 的显示值。
+# CLI 只跑 wasm-gc：js 后端下 moonbitlang/x 的 fs 读二进制会给出错误字节数（见 README「构建与运行」）。
+name: xls
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  layout:
+    name: 源码与构建（格式 / 零告警 / wasm-gc）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 MoonBit 工具链
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: 补齐 moonbitlang/x 的索引（新 runner 为空）
+        run: moon update
+      - name: 记下这次校验用的工具链版本
+        run: moon version --all
+      - name: 格式与类型检查（警告即失败）
+        run: |
+          moon fmt --check
+          moon check --target wasm-gc --deny-warn
+      - name: 构建 wasm-gc
+        run: moon build --target wasm-gc
+
+  parser:
+    name: 单元测试（${{ matrix.backend }}）
+    needs: layout
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [wasm-gc, js]
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 MoonBit 工具链
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: 补齐 moonbitlang/x 的索引（新 runner 为空）
+        run: moon update
+      - name: 合成字节上的 44 条用例在这台后端结论一致吗
+        run: moon test --target "${{ matrix.backend }}" --deny-warn
+
+  fixtures:
+    name: 真实 .xls 对拍（CLI 输出 vs Excel 显示值）
+    needs: layout
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 MoonBit 工具链
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: 补齐 moonbitlang/x 的索引（新 runner 为空）
+        run: moon update
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 9 组语料的单元格值 / 类型 / 日期 / 表名
+        run: |
+          set -euo pipefail
+          moon build cmd/xls2csv --target wasm-gc
+          python tests/diff.py
+      - name: CSV 表头与中文表名（F14 / F16 / F38）
+        run: |
+          set -euo pipefail
+          moon run cmd/xls2csv --target wasm-gc -- tests/fixtures/05-sheets.xls > "$RUNNER_TEMP/sheets.csv"
+          grep -q "^# sheet: 第一页$" "$RUNNER_TEMP/sheets.csv"
+          grep -q "^# sheet: 数据表$" "$RUNNER_TEMP/sheets.csv"
+      - name: 1900 与 1904 两套日期系统（F32 / F33）
+        run: |
+          set -euo pipefail
+          moon run cmd/xls2csv --target wasm-gc -- tests/fixtures/03-dates-1900.xls --json > "$RUNNER_TEMP/d1900.json"
+          grep -q '"1900-02-29"' "$RUNNER_TEMP/d1900.json"
+          grep -q '"2020-02-29"' "$RUNNER_TEMP/d1900.json"
+          moon run cmd/xls2csv --target wasm-gc -- tests/fixtures/04-dates-1904.xls --json > "$RUNNER_TEMP/d1904.json"
+          grep -q '"1904-01-01"' "$RUNNER_TEMP/d1904.json"
+      - name: 图表页与宏表不进 sheets（F14 两套 dt 编码）
+        run: |
+          set -euo pipefail
+          moon run cmd/xls2csv --target wasm-gc -- tests/fixtures/08-chart.xls --json > "$RUNNER_TEMP/chart.json"
+          grep -q '"WsOne"' "$RUNNER_TEMP/chart.json"
+          grep -q '"WsTwo"' "$RUNNER_TEMP/chart.json"
+          if grep -q '"ChOne"' "$RUNNER_TEMP/chart.json"; then echo "chart sheet leaked into sheets"; exit 1; fi
+          moon run cmd/xls2csv --target wasm-gc -- tests/fixtures/09-macro.xls --json > "$RUNNER_TEMP/macro.json"
+          grep -q '"WsOne"' "$RUNNER_TEMP/macro.json"
+          if grep -q '"Macro1"' "$RUNNER_TEMP/macro.json"; then echo "macro sheet leaked into sheets"; exit 1; fi

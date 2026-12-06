@@ -1,0 +1,8 @@
+pkgtype(kind: "executable")
+
+import {
+  "Xcsa-ee/moonxls/src/xls",
+  "moonbitlang/x/fs",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+}

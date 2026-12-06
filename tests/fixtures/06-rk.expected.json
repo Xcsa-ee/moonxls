@@ -1,0 +1,340 @@
+{
+  "datemode": 0,
+  "sheets": [
+    {
+      "name": "RK",
+      "cells": [
+        {
+          "r": 0,
+          "c": 0,
+          "type": "number",
+          "value": 42
+        },
+        {
+          "r": 0,
+          "c": 1,
+          "type": "number",
+          "value": 12.34
+        },
+        {
+          "r": 0,
+          "c": 2,
+          "type": "number",
+          "value": 1.5
+        },
+        {
+          "r": 0,
+          "c": 3,
+          "type": "number",
+          "value": -7
+        },
+        {
+          "r": 0,
+          "c": 4,
+          "type": "number",
+          "value": 3000000000
+        },
+        {
+          "r": 0,
+          "c": 5,
+          "type": "number",
+          "value": 0.25
+        },
+        {
+          "r": 0,
+          "c": 6,
+          "type": "number",
+          "value": 123456
+        },
+        {
+          "r": 0,
+          "c": 7,
+          "type": "number",
+          "value": -0.01
+        },
+        {
+          "r": 0,
+          "c": 8,
+          "type": "number",
+          "value": 99
+        },
+        {
+          "r": 0,
+          "c": 9,
+          "type": "number",
+          "value": 2.5
+        },
+        {
+          "r": 0,
+          "c": 10,
+          "type": "number",
+          "value": 88.88
+        },
+        {
+          "r": 0,
+          "c": 11,
+          "type": "number",
+          "value": -12345
+        },
+        {
+          "r": 0,
+          "c": 12,
+          "type": "number",
+          "value": 0
+        },
+        {
+          "r": 0,
+          "c": 13,
+          "type": "number",
+          "value": 1
+        },
+        {
+          "r": 0,
+          "c": 14,
+          "type": "number",
+          "value": 999999
+        },
+        {
+          "r": 2,
+          "c": 0,
+          "type": "number",
+          "value": 0.0
+        },
+        {
+          "r": 2,
+          "c": 1,
+          "type": "number",
+          "value": 3.25
+        },
+        {
+          "r": 2,
+          "c": 2,
+          "type": "number",
+          "value": 6.5
+        },
+        {
+          "r": 2,
+          "c": 3,
+          "type": "number",
+          "value": 9.75
+        },
+        {
+          "r": 2,
+          "c": 4,
+          "type": "number",
+          "value": 13.0
+        },
+        {
+          "r": 2,
+          "c": 5,
+          "type": "number",
+          "value": 16.25
+        },
+        {
+          "r": 2,
+          "c": 6,
+          "type": "number",
+          "value": 19.5
+        },
+        {
+          "r": 2,
+          "c": 7,
+          "type": "number",
+          "value": 22.75
+        },
+        {
+          "r": 2,
+          "c": 8,
+          "type": "number",
+          "value": 26.0
+        },
+        {
+          "r": 2,
+          "c": 9,
+          "type": "number",
+          "value": 29.25
+        },
+        {
+          "r": 2,
+          "c": 10,
+          "type": "number",
+          "value": 32.5
+        },
+        {
+          "r": 2,
+          "c": 11,
+          "type": "number",
+          "value": 35.75
+        },
+        {
+          "r": 2,
+          "c": 12,
+          "type": "number",
+          "value": 39.0
+        },
+        {
+          "r": 2,
+          "c": 13,
+          "type": "number",
+          "value": 42.25
+        },
+        {
+          "r": 2,
+          "c": 14,
+          "type": "number",
+          "value": 45.5
+        },
+        {
+          "r": 2,
+          "c": 15,
+          "type": "number",
+          "value": 48.75
+        },
+        {
+          "r": 2,
+          "c": 16,
+          "type": "number",
+          "value": 52.0
+        },
+        {
+          "r": 2,
+          "c": 17,
+          "type": "number",
+          "value": 55.25
+        },
+        {
+          "r": 2,
+          "c": 18,
+          "type": "number",
+          "value": 58.5
+        },
+        {
+          "r": 2,
+          "c": 19,
+          "type": "number",
+          "value": 61.75
+        },
+        {
+          "r": 2,
+          "c": 20,
+          "type": "number",
+          "value": 65.0
+        },
+        {
+          "r": 2,
+          "c": 21,
+          "type": "number",
+          "value": 68.25
+        },
+        {
+          "r": 2,
+          "c": 22,
+          "type": "number",
+          "value": 71.5
+        },
+        {
+          "r": 2,
+          "c": 23,
+          "type": "number",
+          "value": 74.75
+        },
+        {
+          "r": 2,
+          "c": 24,
+          "type": "number",
+          "value": 78.0
+        },
+        {
+          "r": 2,
+          "c": 25,
+          "type": "number",
+          "value": 81.25
+        },
+        {
+          "r": 2,
+          "c": 26,
+          "type": "number",
+          "value": 84.5
+        },
+        {
+          "r": 2,
+          "c": 27,
+          "type": "number",
+          "value": 87.75
+        },
+        {
+          "r": 2,
+          "c": 28,
+          "type": "number",
+          "value": 91.0
+        },
+        {
+          "r": 2,
+          "c": 29,
+          "type": "number",
+          "value": 94.25
+        },
+        {
+          "r": 2,
+          "c": 30,
+          "type": "number",
+          "value": 97.5
+        },
+        {
+          "r": 2,
+          "c": 31,
+          "type": "number",
+          "value": 100.75
+        },
+        {
+          "r": 2,
+          "c": 32,
+          "type": "number",
+          "value": 104.0
+        },
+        {
+          "r": 2,
+          "c": 33,
+          "type": "number",
+          "value": 107.25
+        },
+        {
+          "r": 2,
+          "c": 34,
+          "type": "number",
+          "value": 110.5
+        },
+        {
+          "r": 2,
+          "c": 35,
+          "type": "number",
+          "value": 113.75
+        },
+        {
+          "r": 2,
+          "c": 36,
+          "type": "number",
+          "value": 117.0
+        },
+        {
+          "r": 2,
+          "c": 37,
+          "type": "number",
+          "value": 120.25
+        },
+        {
+          "r": 2,
+          "c": 38,
+          "type": "number",
+          "value": 123.5
+        },
+        {
+          "r": 2,
+          "c": 39,
+          "type": "number",
+          "value": 126.75
+        }
+      ]
+    }
+  ]
+}

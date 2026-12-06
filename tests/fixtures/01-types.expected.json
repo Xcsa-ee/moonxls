@@ -1,0 +1,142 @@
+{
+  "datemode": 0,
+  "sheets": [
+    {
+      "name": "Types",
+      "cells": [
+        {
+          "r": 0,
+          "c": 0,
+          "type": "text",
+          "value": "Hello"
+        },
+        {
+          "r": 0,
+          "c": 1,
+          "type": "text",
+          "value": "中文测试"
+        },
+        {
+          "r": 0,
+          "c": 2,
+          "type": "text",
+          "value": "😀🚀"
+        },
+        {
+          "r": 0,
+          "c": 3,
+          "type": "text",
+          "value": "a,b\"c"
+        },
+        {
+          "r": 0,
+          "c": 4,
+          "type": "text",
+          "value": "123"
+        },
+        {
+          "r": 0,
+          "c": 5,
+          "type": "text",
+          "value": "line1\nline2"
+        },
+        {
+          "r": 1,
+          "c": 0,
+          "type": "number",
+          "value": 42
+        },
+        {
+          "r": 1,
+          "c": 1,
+          "type": "number",
+          "value": -17
+        },
+        {
+          "r": 1,
+          "c": 2,
+          "type": "number",
+          "value": 3.14159
+        },
+        {
+          "r": 1,
+          "c": 3,
+          "type": "number",
+          "value": 1234567890
+        },
+        {
+          "r": 1,
+          "c": 4,
+          "type": "number",
+          "value": 0.1
+        },
+        {
+          "r": 1,
+          "c": 5,
+          "type": "number",
+          "value": 1E-10
+        },
+        {
+          "r": 1,
+          "c": 6,
+          "type": "number",
+          "value": 123.456789
+        },
+        {
+          "r": 1,
+          "c": 7,
+          "type": "number",
+          "value": -0.5
+        },
+        {
+          "r": 1,
+          "c": 8,
+          "type": "number",
+          "value": 0.30000000000000004
+        },
+        {
+          "r": 2,
+          "c": 0,
+          "type": "number",
+          "value": 3
+        },
+        {
+          "r": 2,
+          "c": 1,
+          "type": "text",
+          "value": "abcdef"
+        },
+        {
+          "r": 2,
+          "c": 2,
+          "type": "bool",
+          "value": true
+        },
+        {
+          "r": 2,
+          "c": 3,
+          "type": "error",
+          "value": 7
+        },
+        {
+          "r": 2,
+          "c": 4,
+          "type": "error",
+          "value": 42
+        },
+        {
+          "r": 2,
+          "c": 5,
+          "type": "number",
+          "value": 25
+        },
+        {
+          "r": 2,
+          "c": 6,
+          "type": "bool",
+          "value": false
+        }
+      ]
+    }
+  ]
+}

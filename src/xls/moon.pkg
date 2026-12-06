@@ -1,0 +1,5 @@
+///|
+/// 库包依赖：UTF-16LE 解码（F7 目录项名、F17 字符串层）。
+import {
+  "moonbitlang/core/encoding/utf16",
+}

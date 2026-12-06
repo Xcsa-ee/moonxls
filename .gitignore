@@ -1,0 +1,11 @@
+# 构建产物与本地依赖缓存
+_build/
+target/
+.mooncakes/
+
+# moon info 每次重写，不入库
+*.generated.mbti
+
+# 对拍过程中的临时输出（.xls 语料与 .expected.json 要入库）
+tests/out/
+*.csv.tmp
