@@ -12,7 +12,7 @@ jobs:
     name: 源码与构建（格式 / 零告警 / wasm-gc）
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: 安装 MoonBit 工具链
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
@@ -37,7 +37,7 @@ jobs:
       matrix:
         backend: [wasm-gc, js]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: 安装 MoonBit 工具链
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
@@ -52,14 +52,14 @@ jobs:
     needs: layout
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: 安装 MoonBit 工具链
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
       - name: 补齐 moonbitlang/x 的索引（新 runner 为空）
         run: moon update
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: 9 组语料的单元格值 / 类型 / 日期 / 表名
